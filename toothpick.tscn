@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dn3ae4b6hhoau"]
+
+[ext_resource type="Script" uid="uid://d2wwe6ib1rrk3" path="res://toothpick.gd" id="1_e0p0g"]
+
+[node name="Toothpick" type="Node3D" unique_id=1829768361]
+script = ExtResource("1_e0p0g")

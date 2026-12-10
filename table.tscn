@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b0hq47ctinatl"]
+
+[ext_resource type="ArrayMesh" uid="uid://b1mq2xxjfby17" path="res://table.glb" id="1_jd0nb"]
+[ext_resource type="Script" uid="uid://rph875l4k26e" path="res://table.gd" id="2_v5i0k"]
+
+[node name="Table" type="MeshInstance3D" unique_id=982743889]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0, 0, 0)
+mesh = ExtResource("1_jd0nb")
+script = ExtResource("2_v5i0k")

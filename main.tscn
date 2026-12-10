@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bawxobhmg0sqg"]
+
+[ext_resource type="Script" uid="uid://di3jwc4pi3ovt" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b0hq47ctinatl" path="res://table.tscn" id="2_0xm2m"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_iysm1"]
+sky_top_color = Color(0, 0.5019608, 1, 1)
+sky_horizon_color = Color(0.7529412, 1, 1, 1)
+sky_curve = 0.5
+ground_bottom_color = Color(0, 0.5019608, 1, 1)
+ground_horizon_color = Color(0.7529412, 1, 1, 1)
+ground_curve = 0.125
+
+[sub_resource type="Sky" id="Sky_jvmcf"]
+sky_material = SubResource("ProceduralSkyMaterial_iysm1")
+
+[sub_resource type="Environment" id="Environment_ig7tw"]
+background_mode = 2
+sky = SubResource("Sky_jvmcf")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_v5i0k"]
+radius = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_67vji"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_kl0hw"]
+material = SubResource("StandardMaterial3D_67vji")
+radius = 0.1
+height = 0.2
+
+[node name="Main" type="Node" unique_id=1244959276]
+script = ExtResource("1_ig7tw")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1262301703]
+environment = SubResource("Environment_ig7tw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1184302355]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
+
+[node name="Table" parent="." unique_id=982743889 instance=ExtResource("2_0xm2m")]
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=927892251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4378465, 0.18555689)
+gravity_scale = 0.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=296012626]
+shape = SubResource("SphereShape3D_v5i0k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1380099958]
+mesh = SubResource("SphereMesh_kl0hw")
